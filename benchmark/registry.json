@@ -1879,34 +1879,6 @@
       }
     },
     {
-      "dir": "claudefable5.1-partyanimals-replica",
-      "port": 3073,
-      "model": "Claude Fable 5.1",
-      "category": "code-to-3d",
-      "mission": "partyanimals",
-      "variant": "replica",
-      "api": "WebGL 2",
-      "lang": "JavaScript",
-      "three": "0.186.1",
-      "vite": "8",
-      "workspace": true,
-      "title": "毛团派对 · 动物派对玩法复刻",
-      "desc": "按 Party Animals 复刻的毛团物理乱斗:Rapier 主动布娃娃(6 刚体 + 球关节,悬浮弹簧站立、角速度伺服姿态、末端速度伺服),原作 PC 键位的拳 / 疾跑重拳 / 踢 / 飞踢 / 蓄力头槌、双手关节抓取、举过头顶投掷、抓沿攀爬、握力与挣扎;意识值击晕(星星)→ 抓起扔出场外淘汰;五张原创机关地图(鸳鸯火锅烧板下沉、回转寿司传送带与菜刀、棒棒糖工厂搅拌臂与活塞、呼呼列车横杆与脱钩、太空站低重力气闸吸入)与突然死亡;球棒 / 平底锅 / 棒棒糖 / 大锤 / 电击枪 / 炸弹与可举可扔物件;个人混战、团队对抗、练习场,1–7 名三档电脑;八种动物 shell 毛绒着色,画面音效音乐全部程序化",
-      "docs": {
-        "readme": true,
-        "handover": true,
-        "changelog": true
-      },
-      "taskDoc": "benchmark/tasks/code-to-3d/partyanimals.md",
-      "task_id": "code3d-partyanimals-001",
-      "task_version": 1,
-      "docPaths": {
-        "readme": "README.md",
-        "handover": "HANDOVER.md",
-        "changelog": "CHANGELOG.md"
-      }
-    },
-    {
       "dir": "gpt6.1sol-lf2-super",
       "port": 3068,
       "model": "GPT 6.1 Sol",
@@ -2238,7 +2210,8 @@
     3014,
     3031,
     3048,
-    3052
+    3052,
+    3073
   ],
   "deletedDirs": [
     {
@@ -2255,6 +2228,11 @@
       "dir": "claudeopus5-protomotion-parkour",
       "reason": "按用户要求整体移除 ProtoMotion · 原型移动系统 mission（项目、题面、测试单元、门户分区），端口 3048 退役",
       "deletedAt": "2026-10-02"
+    },
+    {
+      "dir": "claudefable5.1-partyanimals-replica",
+      "reason": "按用户要求移除 Claude Fable 5.1 的动物派对复刻项目(源码保留在提交 45bd9df),端口 3073 退役",
+      "deletedAt": "2026-10-17"
     }
   ]
 }
