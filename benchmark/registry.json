@@ -1,6 +1,6 @@
 {
   "_comment": "ModelBenchLab 单一事实源。projects 登记模型实现；portalSections[].groups[] 按主题大类和项目系列组织展示，每个 mission 只归属一个系列。展示合组不改变 task_id/task_version，也不意味着可直接横向排名。新增/改名/删除项目需同步 workspaces 与 lockfile，再运行 npm run sync:check。根开发服务统一端口 3000。",
-  "updatedAt": "2026-10-15",
+  "updatedAt": "2026-10-17",
   "portalTitle": "ModelBenchLab",
   "ports": {
     "portal": 3000,
@@ -1864,6 +1864,34 @@
       "workspace": true,
       "title": "毛绒派对 · 动物派对玩法复刻",
       "desc": "按 Party Animals 复刻的毛绒动物物理乱斗:Rapier 主动布娃娃(6 刚体 + 球关节,悬浮弹簧站立、速度伺服驱动姿态),原版 PC 键位的拳/重拳/踢/飞踢/蓄力头槌、双手关节抓取、举过头顶投掷、抓沿攀爬、握力与挣扎;意识值击晕(星星)→ 抓起扔出场外淘汰;五张原创机关地图(霓虹天台收缩毒雾、风暴渔船大浪与下沉、可踩歪的动态浮冰、巨扇狂风车间、会断裂的晃晃吊桥)与突然死亡;球棒/平底锅/大锤/棒棒糖/冰冻枪/炸弹与可推物件;个人混战、团队对抗、练习场,1–7 名三档难度电脑;八种动物 shell 毛绒着色,画面音效音乐全部程序化",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/partyanimals.md",
+      "task_id": "code3d-partyanimals-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
+    },
+    {
+      "dir": "claudefable5.1-partyanimals-replica",
+      "port": 3073,
+      "model": "Claude Fable 5.1",
+      "category": "code-to-3d",
+      "mission": "partyanimals",
+      "variant": "replica",
+      "api": "WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "毛团派对 · 动物派对玩法复刻",
+      "desc": "按 Party Animals 复刻的毛团物理乱斗:Rapier 主动布娃娃(6 刚体 + 球关节,悬浮弹簧站立、角速度伺服姿态、末端速度伺服),原作 PC 键位的拳 / 疾跑重拳 / 踢 / 飞踢 / 蓄力头槌、双手关节抓取、举过头顶投掷、抓沿攀爬、握力与挣扎;意识值击晕(星星)→ 抓起扔出场外淘汰;五张原创机关地图(鸳鸯火锅烧板下沉、回转寿司传送带与菜刀、棒棒糖工厂搅拌臂与活塞、呼呼列车横杆与脱钩、太空站低重力气闸吸入)与突然死亡;球棒 / 平底锅 / 棒棒糖 / 大锤 / 电击枪 / 炸弹与可举可扔物件;个人混战、团队对抗、练习场,1–7 名三档电脑;八种动物 shell 毛绒着色,画面音效音乐全部程序化",
       "docs": {
         "readme": true,
         "handover": true,
