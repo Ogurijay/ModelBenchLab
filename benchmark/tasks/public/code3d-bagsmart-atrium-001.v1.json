@@ -1,0 +1,35 @@
+{
+  "task_id": "code3d-bagsmart-atrium-001",
+  "category": "code-to-3d",
+  "mission": "bagsmart-atrium",
+  "axes": [
+    "adherence",
+    "fidelity",
+    "consistency",
+    "controllability",
+    "efficiency"
+  ],
+  "difficulty": "L4",
+  "input": {
+    "prompt": "复刻 https://www.bricelab.dev/ 的暗调建筑中庭实时 3D 交互效果并结合 BAGSMART 品牌独立站（BLAST / CRUSH / REIKI / SOUND & TRINI），实现 28,000 粒子包袋 Morphing + 实体 PBR 质感扫描凝结、3D 锚点 45° 折线 HUD、双栏旗舰详情页与 /atelier LiDAR 点云线框模式。",
+    "assets": []
+  },
+  "fixed_params": {},
+  "samples": 3,
+  "rubric": [
+    { "key": "A", "weight": 0.2 },
+    { "key": "B", "weight": 0.25 },
+    { "key": "C", "weight": 0.15 },
+    { "key": "D", "weight": 0.15 },
+    { "key": "E", "weight": 0.1 },
+    { "key": "F", "weight": 0.1 },
+    { "key": "G", "weight": 0.05 }
+  ],
+  "version": 1,
+  "status": "draft",
+  "pending": [
+    "冻结确切评判脚本与多轮采样记录"
+  ],
+  "source_doc": "benchmark/tasks/code-to-3d/bagsmart-atrium.md",
+  "rubric_profile": "shared/rubrics/code-to-3d.md"
+}

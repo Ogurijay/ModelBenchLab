@@ -1,0 +1,15 @@
+{
+  "name": "gemini4neon-bagsmart-atrium",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BAGSMART × Obsidian Atelier — 仿 Bricelab 暗调建筑中庭实时 3D 粒子变形与实体质感凝结品牌独立站",
+  "scripts": {
+    "dev": "vite --port 3076 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 3076 --strictPort"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  }
+}

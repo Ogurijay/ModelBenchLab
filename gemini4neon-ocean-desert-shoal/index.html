@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>沙海潮生 · 3D 真实海面与沙漠浅滩模拟</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+
+    <!-- 顶部极简标题与实时海况遥测 -->
+    <header id="hud-header" class="glass-panel">
+      <div class="title-block">
+        <h1>
+          沙海潮生 <span class="subtitle-en">NAMIB SHOAL</span>
+          <span class="engine-badge" id="stat-backend">INIT</span>
+        </h1>
+        <p class="tagline" id="stat-pipeline-desc">WebGPU 3-Cascade JONSWAP FFT · 实景折射浅滩 · 沙漠风成沙丘</p>
+      </div>
+      <div class="telemetry-strip">
+        <div class="metric">
+          <span class="metric-label">FPS</span>
+          <span class="metric-value" id="stat-fps">--</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">有效浪高</span>
+          <span class="metric-value" id="stat-wave">1.2m</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">潮位</span>
+          <span class="metric-value" id="stat-tide">+0.00m</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">浮体</span>
+          <span class="metric-value" id="stat-buoys">6</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 底部机位快速切换栏 -->
+    <nav id="camera-bar" class="glass-panel" aria-label="相机机位预设">
+      <button class="cam-btn active" data-cam="0"><span class="key">1</span>黄金沙湾</button>
+      <button class="cam-btn" data-cam="1"><span class="key">2</span>浅滩冲刷</button>
+      <button class="cam-btn" data-cam="2"><span class="key">3</span>沙丘之巅</button>
+      <button class="cam-btn" data-cam="3"><span class="key">4</span>航拍浅洲</button>
+      <button class="cam-btn" data-cam="4"><span class="key">5</span>远洋涌浪</button>
+      <button class="cam-btn" data-cam="5"><span class="key">6</span>古船滩头</button>
+    </nav>
+
+    <!-- 右侧可折叠参数控制面板 -->
+    <aside id="control-drawer" class="glass-panel">
+      <div class="drawer-header">
+        <span class="drawer-title">海况与环境控制</span>
+        <div class="drawer-actions">
+          <button id="btn-audio" class="icon-btn" title="切换海浪与沙漠风声 (M)">🔇</button>
+          <button id="btn-toggle-drawer" class="icon-btn" title="折叠/展开面板">−</button>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="drawer-body">
+        <section class="ctrl-group">
+          <div class="group-label">天时氛围预设</div>
+          <div class="preset-grid">
+            <button class="preset-btn" data-preset="morning">清晨薄雾</button>
+            <button class="preset-btn" data-preset="noon">碧海晴昼</button>
+            <button class="preset-btn active" data-preset="golden">黄金斜阳</button>
+            <button class="preset-btn" data-preset="sunset">绯红暮光</button>
+            <button class="preset-btn" data-preset="moonlight">澄澈月夜</button>
+          </div>
+        </section>
+
+        <section class="ctrl-group">
+          <div class="group-label">天文与光照</div>
+          <label class="slider-row">
+            <span>太阳高度角</span>
+            <output id="val-sun-elev">21°</output>
+            <input id="ctrl-sun-elev" type="range" min="-4" max="76" step="0.5" value="21" />
+          </label>
+          <label class="slider-row">
+            <span>太阳方位角</span>
+            <output id="val-sun-azim">222°</output>
+            <input id="ctrl-sun-azim" type="range" min="0" max="360" step="1" value="222" />
+          </label>
+          <label class="slider-row">
+            <span>云层覆盖率</span>
+            <output id="val-clouds">0.42</output>
+            <input id="ctrl-clouds" type="range" min="0" max="0.92" step="0.02" value="0.42" />
+          </label>
+        </section>
+
+        <section class="ctrl-group">
+          <div class="group-label">海洋动力与潮汐</div>
+          <label class="slider-row">
+            <span>浪高强度</span>
+            <output id="val-wave-amp">1.05</output>
+            <input id="ctrl-wave-amp" type="range" min="0.2" max="2.1" step="0.05" value="1.05" />
+          </label>
+          <label class="slider-row">
+            <span>海风 / 吹沙</span>
+            <output id="val-wind">1.00</output>
+            <input id="ctrl-wind" type="range" min="0.2" max="2.2" step="0.05" value="1.00" />
+          </label>
+          <label class="slider-row">
+            <span>潮汐水位</span>
+            <output id="val-tide">+0.00m</output>
+            <input id="ctrl-tide" type="range" min="-0.75" max="0.85" step="0.02" value="0.0" />
+          </label>
+          <label class="slider-row">
+            <span>海水清澈度</span>
+            <output id="val-clarity">1.00</output>
+            <input id="ctrl-clarity" type="range" min="0.45" max="1.8" step="0.05" value="1.0" />
+          </label>
+          <label class="slider-row">
+            <span>泡沫丰富度</span>
+            <output id="val-foam">0.92</output>
+            <input id="ctrl-foam" type="range" min="0.2" max="1.6" step="0.05" value="0.92" />
+          </label>
+        </section>
+
+        <section class="ctrl-group">
+          <div class="group-label">实时水波模拟测试 (2D PDE)</div>
+          <label class="slider-row">
+            <span>点击冲击力度</span>
+            <output id="val-ripple-power">1.65</output>
+            <input id="ctrl-ripple-power" type="range" min="0.4" max="2.6" step="0.05" value="1.65" />
+          </label>
+          <label class="slider-row">
+            <span>波场阻尼衰减</span>
+            <output id="val-ripple-damp">0.005</output>
+            <input id="ctrl-ripple-damp" type="range" min="0.001" max="0.022" step="0.001" value="0.005" />
+          </label>
+          <div class="action-row">
+            <button id="btn-drag-wake" class="action-btn">划水造浪: 关</button>
+            <button id="btn-wave-heatmap" class="action-btn">波场热力: 关</button>
+          </div>
+          <div class="action-row">
+            <button id="btn-rain-test" class="action-btn">雨滴干涉: 关</button>
+            <button id="btn-clear-waves" class="action-btn">清空波场</button>
+          </div>
+        </section>
+
+        <section class="ctrl-group">
+          <div class="group-label">实时交互工具</div>
+          <div class="action-row">
+            <button id="btn-drop-buoy" class="action-btn primary">投放漂浮物</button>
+            <button id="btn-auto-tide" class="action-btn">潮汐律动: 关</button>
+          </div>
+          <div class="action-row">
+            <button id="btn-pause" class="action-btn">暂停时间</button>
+            <button id="btn-hide-ui" class="action-btn">纯净视图 (H)</button>
+          </div>
+          <p class="hint-text">
+            单击海面激起实时物理水波 · Alt+拖动或开启「划水造浪」画尾波 · Shift+点击投放浮体 · V 波场热力 · 1~6 切机位
+          </p>
+        </section>
+      </div>
+    </aside>
+
+    <!-- 纯净视图恢复按钮 -->
+    <button id="btn-restore-ui" class="glass-panel hidden" title="显示界面 (H)">显示界面 (H)</button>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

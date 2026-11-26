@@ -73,7 +73,9 @@
     "gpt6-stormwind-modern",
     "gpt6-world-miniature-seven-continents",
     "gemini4-ocean-realistic",
-    "gemini4-fire-raymarch"
+    "gemini4-fire-raymarch",
+    "gemini4neon-ocean-desert-shoal",
+    "gemini4neon-bagsmart-atrium"
   ],
   "scripts": {
     "dev": "vite",
