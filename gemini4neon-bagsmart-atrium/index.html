@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BAGSMART ATELIER — Engineered Carry in 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <!-- Persistent Fullscreen 3D Canvas -->
+  <div id="canvas-root" aria-hidden="true"></div>
+
+  <!-- Subtle atmospheric vignette & scanline film overlay -->
+  <div class="stage-vignette" aria-hidden="true"></div>
+
+  <!-- STAGE 0: PRELOADER -->
+  <section id="preloader" class="preloader" aria-label="Atelier Preloader">
+    <div class="preloader-frame">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <div class="preloader-top-left font-mono">
+        <span class="accent-dot"></span>
+        <span>BAGSMART // OBSIDIAN ATELIER</span>
+      </div>
+
+      <div class="preloader-top-right">
+        <div class="pixel-matrix" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="session-vertical font-mono">SESSION 0X2026-BM</div>
+      </div>
+
+      <div class="preloader-center">
+        <div class="preloader-brand">
+          <img src="./brand/bagsmart-logo.png" alt="BAGSMART" class="preloader-logo" />
+        </div>
+
+        <button id="enter-btn" class="enter-trigger" disabled>
+          <span class="enter-ring">
+            <svg viewBox="0 0 96 96" class="ring-svg">
+              <circle cx="48" cy="48" r="42" class="ring-track" />
+              <circle cx="48" cy="48" r="42" class="ring-progress" id="hold-progress-circle" />
+            </svg>
+            <span class="iso-cube" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <polygon points="20,4 35,12.5 35,27.5 20,36 5,27.5 5,12.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <polyline points="5,12.5 20,21 35,12.5" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="20" y1="21" x2="20" y2="36" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="20" cy="21" r="2.2" fill="var(--accent)"/>
+              </svg>
+            </span>
+          </span>
+          <span id="enter-label" class="enter-label font-mono" data-decode="true">INITIALIZING ATELIER 00%</span>
+          <span id="enter-sub" class="enter-sub font-mono">HOLD TO ENTER · OR DOUBLE CLICK</span>
+        </button>
+
+        <div class="preloader-telemetry font-mono">
+          <span id="load-status">LOADING 3D ASSETS & POINT CLOUDS...</span>
+          <span id="load-percent">00%</span>
+        </div>
+      </div>
+
+      <div class="preloader-bottom font-mono">
+        <span>HERE OR THERE, NOW OR NEVER</span>
+        <span>REAL-TIME 3D FLAGSHIP · 4 SIGNATURE SERIES</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSISTENT GLOBAL HUD -->
+  <header id="global-hud" class="hud is-hidden">
+    <!-- Top Left: NAV -->
+    <nav class="hud-nav font-mono" aria-label="Primary Navigation">
+      <div class="hud-label">[ NAV ]</div>
+      <div class="hud-nav-links">
+        <button class="nav-link is-active" data-route="home" data-decode="true">COLLECTION,</button>
+        <button class="nav-link" data-route="atelier" data-decode="true">ATELIER</button>
+      </div>
+    </nav>
+
+    <!-- Top Center-Left: INDEX (Home only) -->
+    <aside id="hud-index" class="hud-index font-mono" aria-label="Series Index">
+      <div class="hud-label">[ INDEX ]</div>
+      <ul id="index-list" class="index-list"></ul>
+    </aside>
+
+    <!-- Top Right: Brand Sub + Cart + Contact -->
+    <div class="hud-top-right font-mono">
+      <span class="hud-tagline">ENGINEERED CARRY ATELIER</span>
+      <button id="cart-open-btn" class="hud-cta hud-cart-btn" type="button">
+        <span>BAG</span>
+        <span id="cart-count-badge" class="cart-badge">00</span>
+      </button>
+      <button id="atelier-cta-btn" class="hud-cta" type="button" data-route="atelier">
+        <span>BRAND LAB →</span>
+      </button>
+    </div>
+
+    <!-- Left Rail: 4-Segment Progress (Home) / Continuous Scroll Progress (Overlay) -->
+    <div id="hud-rail" class="hud-rail" aria-hidden="true">
+      <div id="rail-segments" class="rail-segments"></div>
+      <div id="rail-continuous" class="rail-continuous">
+        <div id="rail-continuous-fill" class="rail-continuous-fill"></div>
+      </div>
+    </div>
+
+    <!-- Center Left/Right Arrows (Home only) -->
+    <button id="prev-btn" class="stage-arrow stage-arrow-left font-mono" aria-label="Previous collection">&lt;&lt;</button>
+    <button id="next-btn" class="stage-arrow stage-arrow-right font-mono" aria-label="Next collection">&gt;&gt;</button>
+
+    <!-- 3D Projected 45-degree Callout Anchor (Home only) -->
+    <div id="callout-layer" class="callout-layer" aria-live="polite">
+      <svg id="callout-svg" class="callout-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <polyline id="callout-line" points="720,450 820,350 940,350" fill="none" />
+        <rect id="callout-anchor-dot" x="717" y="447" width="6" height="6" />
+        <circle id="callout-pulse-ring" cx="720" cy="450" r="10" fill="none" />
+      </svg>
+
+      <div id="callout-card" class="callout-card">
+        <div class="callout-meta font-mono">
+          <span id="callout-category">TRAVEL SYSTEM</span>
+          <span class="meta-sep">·</span>
+          <span id="callout-sku">BM0301094 · 28L</span>
+        </div>
+        <h1 id="callout-title" class="callout-title" data-decode="true">BLAST</h1>
+        <p id="callout-subtitle" class="callout-subtitle">Clamshell 28L Carry-On Backpack</p>
+
+        <div class="callout-price-row font-mono">
+          <span id="callout-price" class="callout-price">$89.99</span>
+          <div id="callout-swatches" class="callout-swatches" aria-label="Colorways"></div>
+        </div>
+
+        <div class="callout-actions font-mono">
+          <button id="view-product-btn" class="callout-primary-btn" type="button">
+            <span>→ VIEW PRODUCT</span>
+          </button>
+          <button id="materialize-toggle-btn" class="callout-mode-btn" type="button" title="Toggle Particle / Materialized 3D Bag (Space)">
+            <span class="mode-dot"></span>
+            <span id="materialize-label">MATERIALIZE 3D</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar: Mode Switcher + Telemetry + Clock -->
+    <footer class="hud-footer font-mono">
+      <div class="hud-footer-left">
+        <div class="state-pills" role="group" aria-label="Render State">
+          <button class="state-pill is-active" data-state="hologram" type="button">01 PARTICLE</button>
+          <button class="state-pill" data-state="hybrid" type="button">02 HYBRID</button>
+          <button class="state-pill" data-state="solid" type="button">03 SOLID 3D</button>
+        </div>
+        <span class="hud-drag-hint" id="hud-drag-hint">SCROLL TO SWITCH · SPACE TO MATERIALIZE</span>
+      </div>
+
+      <div class="hud-footer-right">
+        <span id="hud-spec-readout" class="hud-spec-readout">42×31×20.5 CM · 28L</span>
+        <span id="hud-coords" class="hud-coords">X 0.000 · Y 0.000</span>
+        <span id="hud-clock" class="hud-clock">00:00:00 BAGSMART STUDIO</span>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Control Bar (<= 768px) -->
+    <div id="mobile-bar" class="mobile-bar">
+      <div class="mobile-bar-head">
+        <div>
+          <div id="mobile-meta" class="font-mono mobile-meta">TRAVEL SYSTEM · 28L</div>
+          <div id="mobile-title" class="mobile-title">BLAST</div>
+        </div>
+        <button id="mobile-materialize-btn" class="mobile-chip font-mono" type="button">PARTICLE ↻</button>
+      </div>
+      <div class="mobile-bar-sub font-mono">
+        <span id="mobile-price" class="mobile-price">$89.99</span>
+        <div id="mobile-swatches" class="callout-swatches" aria-label="Mobile Colorways"></div>
+      </div>
+      <div class="mobile-bar-controls font-mono">
+        <button id="mobile-prev-btn" class="mobile-nav-btn" type="button">&lt;</button>
+        <button id="mobile-view-btn" class="mobile-view-btn" type="button">VIEW PRODUCT →</button>
+        <button id="mobile-next-btn" class="mobile-nav-btn" type="button">&gt;</button>
+      </div>
+      <div id="mobile-segments" class="mobile-segments"></div>
+    </div>
+  </header>
+
+  <!-- STAGE 2: PRODUCT DETAIL OVERLAY -->
+  <section id="product-overlay" class="overlay-view product-overlay is-hidden" aria-hidden="true">
+    <div class="product-grid">
+      <aside class="product-sticky">
+        <button id="product-back-btn" class="back-btn font-mono" type="button">← TO COLLECTION</button>
+
+        <div class="product-kicker font-mono">
+          <span class="accent-dot"></span>
+          <span id="pd-series-code">SERIES 01 // BM0301094</span>
+        </div>
+
+        <h1 id="pd-title" class="pd-title">BLAST 28L</h1>
+        <p id="pd-tagline" class="pd-tagline"></p>
+        <p id="pd-description" class="pd-description"></p>
+
+        <!-- Live Colorway Switcher (syncs 3D bag color!) -->
+        <div class="pd-color-block">
+          <div class="pd-section-label font-mono">
+            <span>COLORWAY</span>
+            <span id="pd-color-name" class="pd-color-name">OAT SAND</span>
+          </div>
+          <div id="pd-swatches" class="pd-swatches"></div>
+        </div>
+
+        <!-- Specs Table -->
+        <dl id="pd-specs" class="pd-specs font-mono"></dl>
+
+        <!-- Tags -->
+        <div id="pd-tags" class="pd-tags font-mono"></div>
+
+        <!-- Purchase Row -->
+        <div class="pd-buy-row">
+          <div class="pd-price-wrap">
+            <span class="pd-price-label font-mono">DIRECT PRICE</span>
+            <span id="pd-price" class="pd-price">$89.99</span>
+          </div>
+          <button id="pd-add-to-bag" class="pd-add-btn font-mono" type="button">
+            <span>ADD TO BAG +</span>
+          </button>
+        </div>
+
+        <div class="pd-scroll-hint font-mono">↓ SCROLL GALLERY</div>
+      </aside>
+
+      <div id="pd-gallery" class="product-gallery"></div>
+    </div>
+  </section>
+
+  <!-- STAGE 3: BRAND / ATELIER LIDAR POINT CLOUD OVERLAY -->
+  <section id="atelier-overlay" class="overlay-view atelier-overlay is-hidden" aria-hidden="true">
+    <div class="atelier-scroll-container">
+      <div class="atelier-spacer"></div>
+      <div class="atelier-content">
+        <div class="atelier-screen atelier-screen-1">
+          <div class="atelier-status font-mono">
+            <span class="accent-dot"></span>
+            <span>BAGSMART DESIGN LAB · LIDAR STRUCTURAL VIEW</span>
+          </div>
+
+          <h1 class="atelier-headline">
+            Here or there,<br />
+            engineered to move<br />
+            without friction.
+          </h1>
+
+          <p class="atelier-lead">
+            Every BAGSMART silhouette starts as a spatial storage problem: weight distribution, clamshell access, magnetic wet/dry separation, and tactile quilted structure — decoded into objects that turn chaotic transit into calm ritual.
+          </p>
+
+          <div class="atelier-contact-grid font-mono">
+            <div class="contact-card">
+              <span class="contact-kicker">[ OFFICIAL STORE ]</span>
+              <button id="copy-email-btn" class="contact-value-btn" type="button" data-copy="atelier@bagsmart.com">
+                atelier@bagsmart.com
+              </button>
+              <span id="copy-email-hint" class="contact-hint">CLICK TO COPY</span>
+            </div>
+            <div class="contact-card">
+              <span class="contact-kicker">[ GLOBAL COMMUNITY ]</span>
+              <a href="https://www.bagsmart.com" target="_blank" rel="noopener noreferrer" class="contact-value-btn">
+                bagsmart.com ↗
+              </a>
+              <span class="contact-hint">DIRECT FLAGSHIP</span>
+            </div>
+          </div>
+
+          <div class="atelier-scroll-cue font-mono">↓ SCROLL TO INSPECT ARCHITECTURE</div>
+        </div>
+
+        <div class="atelier-screen atelier-screen-2">
+          <div class="atelier-section-tag font-mono">[ ENGINEERING PHILOSOPHY ]</div>
+          <h2 class="atelier-subhead">
+            Architecture gives space order; BAGSMART gives everything you carry a place.
+          </h2>
+          <p class="atelier-body">
+            From airline underseat clamshell geometry in BLAST to three-layer magnetic TPU containment in REIKI, and three-dimensional wave quilting in SOUND &amp; TRINI, our studio treats everyday carry as miniature architecture — water-repellent, featherlight, and instantly legible inside.
+          </p>
+
+          <div class="atelier-columns font-mono">
+            <div>
+              <div class="col-title">[ FIVE PILLARS ]</div>
+              <ul>
+                <li>01 · 180° Clamshell Packing Architecture</li>
+                <li>02 · Wet/Dry Magnetic TPU Isolation</li>
+                <li>03 · Featherlight Water-Repellent Nylon</li>
+                <li>04 · Ergonomic Load Distribution &amp; Trolley Pass</li>
+                <li>05 · Tactile Wave Quilting &amp; Braided Hardware</li>
+              </ul>
+            </div>
+            <div>
+              <div class="col-title">[ SIGNATURE SERIES ]</div>
+              <ul>
+                <li>BLAST — 28L Cabin Travel System</li>
+                <li>CRUSH — Modular Weekender Tote</li>
+                <li>REIKI — 3-Layer Crescent Sling</li>
+                <li>SOUND &amp; TRINI — Wave-Quilted Rope Bag</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="atelier-footer-cta">
+            <button id="atelier-back-collection" class="hud-cta font-mono" type="button">
+              ← RETURN TO 3D COLLECTION
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div id="cart-backdrop" class="cart-backdrop is-hidden" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer is-hidden" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="cart-header font-mono">
+      <div>
+        <span class="accent-dot"></span>
+        <span>YOUR ATELIER BAG</span>
+      </div>
+      <button id="cart-close-btn" class="cart-close" type="button" aria-label="Close bag">ESC ×</button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-footer font-mono">
+      <div class="cart-summary-row">
+        <span>ESTIMATED SHIPPING</span>
+        <span class="accent-text">COMPLIMENTARY</span>
+      </div>
+      <div class="cart-summary-row cart-total-row">
+        <span>SUBTOTAL</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <button id="cart-checkout-btn" class="cart-checkout-btn" type="button">
+        PROCEED TO CHECKOUT →
+      </button>
+      <div id="cart-toast" class="cart-toast" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div id="lightbox" class="lightbox is-hidden" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close font-mono" type="button">CLOSE ×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption font-mono"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

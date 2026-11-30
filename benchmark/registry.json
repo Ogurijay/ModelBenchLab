@@ -1,6 +1,6 @@
 {
   "_comment": "ModelBenchLab 单一事实源。projects 登记模型实现；portalSections[].groups[] 按主题大类和项目系列组织展示，每个 mission 只归属一个系列。展示合组不改变 task_id/task_version，也不意味着可直接横向排名。新增/改名/删除项目需同步 workspaces 与 lockfile，再运行 npm run sync:check。根开发服务统一端口 3000。",
-  "updatedAt": "2026-10-17",
+  "updatedAt": "2026-11-20",
   "portalTitle": "ModelBenchLab",
   "ports": {
     "portal": 3000,
@@ -76,7 +76,8 @@
     "partyanimals": "动物派对式物理乱斗",
     "partyanimals-local": "动物派对本地全玩法复刻",
     "stormwind-modern": "魔兽世界 · 现代暴风城",
-    "world-miniature": "七大洲微缩地标公园"
+    "world-miniature": "七大洲微缩地标公园",
+    "bagsmart-atrium": "BAGSMART 3D 旗舰展厅独立站"
   },
   "projects": [
     {
@@ -2017,6 +2018,90 @@
         "handover": "HANDOVER.md",
         "changelog": "CHANGELOG.md"
       }
+    },
+    {
+      "dir": "gemini4-fire-raymarch",
+      "port": 3074,
+      "model": "Gemini 4",
+      "category": "code-to-3d",
+      "mission": "fire",
+      "variant": "raymarch",
+      "api": "WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "炽渊 · PYRE SANCTUARY — 实体火焰·三维体积光线步进",
+      "desc": "双阶段 HDR 真·体积光线步进：深度截断遮挡、三股螺旋火舌+双级域扭曲+元胞侵蚀、核心/主焰/外焰三层黑体光谱与 4 档焰色、火烟同场积分与热浪折射；照亮玄武岩石柱/松木炭床/镂空铁火盆笼与青铜鼎釜/黑曜砂砾四类材质；旋度火星与高空烟羽、添柴鼓风爆发及中文实时控制",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/fire.md",
+      "task_id": "code3d-fire-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
+    },
+    {
+      "dir": "gemini4neon-ocean-desert-shoal",
+      "port": 3075,
+      "model": "Gemini 4 Neon",
+      "category": "code-to-3d",
+      "mission": "ocean",
+      "variant": "desert-shoal",
+      "api": "WebGPU / WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "沙海潮生 · NAMIB SHOAL — WebGPU 3-Cascade FFT 写实海洋与沙漠浅滩",
+      "desc": "Three.js WebGPU + TSL 次世代海洋与沙漠浅滩：WebGPU Compute 3 级层叠 JONSWAP 2D Stockham IFFT（49,152 色散波，WebGL2 自动兼容 12,288 波）+ 硬件 Mipmap 斜率法线；硬件深度实景屏幕空间 Snell 色散折射与轮廓接触泡沫；512×512 无缝程序化多孔泡沫/焦散/分叉风纹/沉积岩砂岩/盐蚀老木板 PBR 贴图；实时联动镜面湿沙、水下双层色散焦散、体积感多层积云、Selective HDR Bloom、海蚀鹅卵石、古木船、多点浮力搁浅与程序化声景。",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/ocean.md",
+      "task_id": "code3d-ocean-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
+    },
+    {
+      "dir": "gemini4neon-bagsmart-atrium",
+      "port": 3076,
+      "model": "Gemini 4 Neon",
+      "category": "code-to-3d",
+      "mission": "bagsmart-atrium",
+      "variant": "obsidian-atelier",
+      "api": "WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "BAGSMART × OBSIDIAN ATELIER — 暗调建筑中庭 3D 品牌独立站",
+      "desc": "复刻 Bricelab 实时 3D 建筑中庭美学与 BAGSMART 四大真实系列（BLAST / CRUSH / REIKI / SOUND & TRINI）深度融合：Blender 5.1.2 高精度包袋与雕塑圆柏 GLB + 同源 28,000 粒子 GPU Morphing 与指针湍流排斥、垂直扫描光波实体质感凝结（PARTICLE ↔ HYBRID ↔ SOLID 3D）、实时官方多色换色、零抖动 3D 锚点 45° 折线 HUD、暗调棚拍大片双栏旗舰详情页、购物车抽屉与 /atelier LiDAR 点云 CAD 线框模式。",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/bagsmart-atrium.md",
+      "task_id": "code3d-bagsmart-atrium-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
     }
   ],
   "portalSections": [
@@ -2078,6 +2163,13 @@
           "label": "世界地标 · 微缩公园",
           "missions": [
             "world-miniature"
+          ]
+        },
+        {
+          "id": "bagsmart-atrium",
+          "label": "BAGSMART 3D 旗舰展厅独立站",
+          "missions": [
+            "bagsmart-atrium"
           ]
         }
       ]
