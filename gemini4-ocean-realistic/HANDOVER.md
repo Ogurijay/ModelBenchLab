@@ -2,7 +2,7 @@
 
 ## 当前状态（2026-11-09）
 
-- **登记信息**：模型 `Gemini 4`，目录 `gemini4-ocean-realistic`，独立调试端口 `3073`，门户统一入口 `http://localhost:3000/gemini4-ocean-realistic/`。
+- **登记信息**：模型 `Gemini 4`，目录 `gemini4-ocean-realistic`，独立调试端口 `3075`（原端口 `3073` 已退役），门户统一入口 `http://localhost:3000/gemini4-ocean-realistic/`。
 - **完成度**：可运行首版已完成，同时覆盖 `realistic`（写实海浪、大气散射、次表面散射、多点浮力、`lil-gui` 参数面板）与 `weather` / `storm`（晴/夕阳/雾/暴雨/雷暴龙卷 6 档天气、3D 分叉闪电 + 合成雷声、3D 水龙卷漏斗云与旋涡场、斜雨幕与雨滴涟漪）。
 - **验证状态**：Node 单元测试 5/5 通过，`vite build` 生产构建通过，仓库 `npm run sync:check` 结构校验通过，浏览器运行与无报错核验通过。任务单元 `code3d-ocean-001` v1 仍为 `draft`，未宣称完成正式盲评主榜打分。
 

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>苍澜 · 谱海面与灯塔科考站 — Gemini 4 Argon</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="canvas-root" aria-label="3D 海洋模拟视口"></div>
+
+  <!-- 顶部海洋遥测与状态栏 -->
+  <header class="hud-top" data-ui>
+    <div class="brand-block">
+      <div class="brand-badge">R/V ARGON · 01</div>
+      <div class="brand-titles">
+        <h1>苍澜 · 多级谱海面与灯塔科考站</h1>
+        <p id="preset-subtitle">信风正午 · Trade Wind Noon — 3-Cascade GPU Stockham FFT</p>
+      </div>
+    </div>
+
+    <div class="telemetry-strip">
+      <div class="metric-cell">
+        <span class="metric-label">有效波高 Hs</span>
+        <strong id="metric-hs">1.82 m</strong>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">谱峰周期 Tp</span>
+        <strong id="metric-tp">6.8 s</strong>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">蒲福风级</span>
+        <strong id="metric-bf">5级 · 清劲风</strong>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">浮体数量</span>
+        <strong id="metric-floaters">9</strong>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">帧率 FPS</span>
+        <strong id="metric-fps">60</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- 左下角 ARGON-01 波浪遥测浮标实时示波器 -->
+  <aside class="wave-gauge-card" data-ui>
+    <div class="gauge-header">
+      <span class="gauge-title">ARGON-01 浮标实时波面位移 η(t)</span>
+      <span id="gauge-readout" class="gauge-val">+0.00 m</span>
+    </div>
+    <canvas id="wave-scope" width="260" height="68"></canvas>
+    <div class="gauge-footer">
+      <span>左键海面：投放浮体</span>
+      <span>拖拽浮体：提举抛掷</span>
+    </div>
+  </aside>
+
+  <!-- 底部海况预设与机位控制坞 -->
+  <footer class="hud-bottom" data-ui>
+    <div class="dock-row">
+      <div class="preset-group" id="preset-buttons" role="group" aria-label="海况预设切换"></div>
+      <div class="divider"></div>
+      <div class="camera-group" role="group" aria-label="视角与操作">
+        <button type="button" class="cam-btn active" data-cam="orbit">轨道观察</button>
+        <button type="button" class="cam-btn" data-cam="follow" title="快捷键 F">跟随科考船 (F)</button>
+        <button type="button" class="cam-btn" data-cam="island" title="快捷键 I">灯塔礁岛 (I)</button>
+        <button type="button" class="cam-btn" data-cam="deck" title="快捷键 V">甲板视角 (V)</button>
+        <button type="button" class="cam-btn" id="btn-pause" title="快捷键 Space">暂停 (Space)</button>
+        <button type="button" class="cam-btn" id="btn-clean" title="快捷键 H">纯净视野 (H)</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="ocean-toast" class="ocean-toast" data-ui role="status"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

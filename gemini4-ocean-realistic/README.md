@@ -11,7 +11,7 @@
 ModelBenchLab 海洋任务（`code3d-ocean-001` v1，mission `ocean`，variant `realistic`）的 Gemini 4 实现。融合**写实海洋光学渲染（`realistic`）**与**全天候极端气象风暴系统（`weather` / `storm`）**。
 
 - **统一门户访问**：根目录运行 `npm run dev`，访问 **http://localhost:3000/gemini4-ocean-realistic/**
-- **独立并行调试**：根目录运行 `npm run dev:one -- gemini4-ocean-realistic`（或子目录 `vite --port 3073 --strictPort`），访问 `http://localhost:3073/`
+- **独立并行调试**：根目录运行 `npm run dev:one -- gemini4-ocean-realistic`（或子目录 `vite --port 3075 --strictPort`），访问 `http://localhost:3075/`
 
 ## 核心特性
 

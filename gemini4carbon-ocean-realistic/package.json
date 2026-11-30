@@ -1,0 +1,15 @@
+{
+  "name": "gemini4carbon-ocean-realistic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "溟沧 · PELAGIC HORIZON — 基于 Three.js 与混合谱/GPU尾迹模拟的 3D 写实全天候海洋模拟（Gemini 4 Carbon）",
+  "scripts": {
+    "dev": "vite --port 3078 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 3078 --strictPort"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  }
+}

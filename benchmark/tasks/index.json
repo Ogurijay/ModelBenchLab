@@ -120,13 +120,6 @@
       "doc": "benchmark/tasks/code-to-3d/stadium.md",
       "unit": "benchmark/tasks/public/code3d-stadium-001.v1.json"
     },
-    "mini4wd": {
-      "category": "code-to-3d",
-      "task_id": "code3d-mini4wd-001",
-      "version": 1,
-      "doc": "benchmark/tasks/code-to-3d/mini4wd.md",
-      "unit": "benchmark/tasks/public/code3d-mini4wd-001.v1.json"
-    },
     "initiald": {
       "category": "code-to-3d",
       "task_id": "code3d-initiald-001",

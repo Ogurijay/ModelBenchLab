@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 3073 --strictPort",
+    "dev": "vite --port 3075 --strictPort",
     "build": "vite build --base=./",
-    "preview": "vite preview --port 3073 --strictPort",
+    "preview": "vite preview --port 3075 --strictPort",
     "test": "node --test tests/ocean.test.mjs"
   },
   "dependencies": {

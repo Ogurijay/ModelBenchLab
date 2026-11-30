@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>溟沧 · PELAGIC HORIZON — Three.js 3D 真实海面模拟</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2307243e'/%3E%3Cpath d='M4 19c3-4 6-4 9 0s6 4 9 0 4-3 6-1' stroke='%2338d6ff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="ocean-canvas"></canvas>
+
+  <!-- Underwater HUD indicator -->
+  <div id="underwater-banner" class="underwater-banner hidden">
+    <span class="uw-dot"></span>
+    <span id="uw-text">水下潜航视角 · 斯涅尔窗 (48.6°) 全内反射与海底焦散</span>
+  </div>
+
+  <!-- Main HUD Overlay -->
+  <div id="hud-root" class="hud-root">
+    <!-- Top-Left Telemetry Header -->
+    <header class="hud-panel telemetry-panel">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">溟沧 <span class="brand-en">PELAGIC HORIZON</span></h1>
+          <p class="brand-sub">26-Wave JONSWAP 方向谱 · GPU 尾迹涟漪 · SSS 翡翠透光与四源海沫</p>
+        </div>
+        <span id="preset-badge" class="preset-badge">鎏金落日</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <span class="metric-label">蒲福风级</span>
+          <span id="val-beaufort" class="metric-value">Bf 4 · 和风</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">有效波高 Hs</span>
+          <span id="val-hs" class="metric-value">1.65 m</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">10m 风速</span>
+          <span id="val-wind" class="metric-value">8.5 m/s</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">科考船速 / 航向</span>
+          <span id="val-ship" class="metric-value">0.0 kn · 045°</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">局地水深</span>
+          <span id="val-depth" class="metric-value">41.2 m</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">实时帧率</span>
+          <span id="val-fps" class="metric-value accent-ok">60 FPS</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top-Right Quick Hint & Panel Toggle -->
+    <div class="top-right-bar">
+      <div class="controls-hint">
+        <span><kbd>WASD</kbd> 驾驶科考船</span>
+        <span><kbd>Shift</kbd> 全速推进</span>
+        <span><kbd>Alt+左键</kbd> 或拖水面激起涟漪</span>
+        <span><kbd>Space</kbd> 投浮体</span>
+        <span><kbd>H</kbd> 纯净全屏</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-audio" class="icon-btn" title="开启/关闭程序化海浪与雷暴声景 (M)">🔇 声景: 关</button>
+        <button id="btn-drawer" class="icon-btn active" title="展开/收起海洋物理参数面板 (P)">🎛️ 调参面板</button>
+        <button id="btn-hide-hud" class="icon-btn" title="隐藏界面享受纯净海景 (H)">👁️ 纯净视野</button>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Real-Time Buoy Wave Elevation Oscilloscope -->
+    <section class="hud-panel scope-panel">
+      <div class="scope-header">
+        <span class="scope-title">⚓ 航标实时波高计 η(t) · 30s</span>
+        <span id="val-buoy-eta" class="scope-readout">+0.00 m</span>
+      </div>
+      <canvas id="wave-scope" width="276" height="82"></canvas>
+      <div class="scope-footer">
+        <span id="val-period">主周期 Tz: 5.4 s</span>
+        <span id="val-props-count">海面浮体: 6</span>
+      </div>
+    </section>
+
+    <!-- Bottom-Center Presets & Camera Switcher Dock -->
+    <nav class="hud-panel bottom-dock">
+      <div class="dock-row" id="preset-buttons">
+        <span class="dock-tag">海况气象</span>
+        <button class="chip-btn active" data-preset="calm">1 晴空蔚蓝</button>
+        <button class="chip-btn" data-preset="sunset">2 鎏金落日</button>
+        <button class="chip-btn" data-preset="tradewind">3 碧海劲风</button>
+        <button class="chip-btn" data-preset="fog">4 浓雾灯塔</button>
+        <button class="chip-btn" data-preset="storm">5 狂澜雷暴</button>
+        <button class="chip-btn" data-preset="biolum">6 星夜荧光</button>
+      </div>
+      <div class="dock-row">
+        <span class="dock-tag">视角交互</span>
+        <div class="btn-group" id="camera-buttons">
+          <button class="chip-btn sm active" data-cam="orbit">自由环视</button>
+          <button class="chip-btn sm" data-cam="chase">科考船尾随</button>
+          <button class="chip-btn sm" data-cam="bridge">舰桥第一人称</button>
+          <button class="chip-btn sm" data-cam="lighthouse">灯塔礁岛</button>
+          <button class="chip-btn sm" data-cam="underwater">水下潜航</button>
+        </div>
+        <span class="dock-sep"></span>
+        <button id="btn-spawn-prop" class="chip-btn sm action-accent">📦 投放浮体</button>
+        <button id="btn-lightning" class="chip-btn sm action-warn">⚡ 劈落闪电</button>
+      </div>
+    </nav>
+
+    <!-- Right-Side Collapsible Parameter Drawer -->
+    <aside id="control-drawer" class="hud-panel control-drawer">
+      <div class="drawer-header">
+        <h2>海洋动力学与光学参数</h2>
+        <button id="btn-reseed" class="mini-btn" title="更换波浪谱随机相位种子">🎲 随机波谱</button>
+      </div>
+
+      <div class="drawer-scroll">
+        <!-- Group 1: Wave Spectrum -->
+        <div class="param-group">
+          <div class="group-title">🌊 JONSWAP 波谱与涌浪</div>
+          <label class="slider-row">
+            <span>10m 风速 (U10)</span>
+            <output id="out-windSpeed">9.5 m/s</output>
+            <input type="range" id="inp-windSpeed" min="1.5" max="30" step="0.5" value="9.5" />
+          </label>
+          <label class="slider-row">
+            <span>风向角 (Wind Dir)</span>
+            <output id="out-windAngle">32°</output>
+            <input type="range" id="inp-windAngle" min="0" max="360" step="1" value="32" />
+          </label>
+          <label class="slider-row">
+            <span>波高倍率 (Wave Amp)</span>
+            <output id="out-waveScale">1.05</output>
+            <input type="range" id="inp-waveScale" min="0.15" max="2.4" step="0.05" value="1.05" />
+          </label>
+          <label class="slider-row">
+            <span>浪峰陡峭度 (Choppiness)</span>
+            <output id="out-choppiness">0.78</output>
+            <input type="range" id="inp-choppiness" min="0.05" max="1.15" step="0.02" value="0.78" />
+          </label>
+          <label class="slider-row">
+            <span>远洋双涌浪 (Swell)</span>
+            <output id="out-swell">0.65 m</output>
+            <input type="range" id="inp-swell" min="0" max="2.8" step="0.05" value="0.65" />
+          </label>
+          <label class="slider-row">
+            <span>毛细碎波细节 (Capillary)</span>
+            <output id="out-capillary">1.00</output>
+            <input type="range" id="inp-capillary" min="0" max="2.0" step="0.05" value="1.00" />
+          </label>
+        </div>
+
+        <!-- Group 2: Sky & Water Optics -->
+        <div class="param-group">
+          <div class="group-title">☀️ 大气散射与水体光学</div>
+          <label class="slider-row">
+            <span>太阳高度角 (Elevation)</span>
+            <output id="out-sunElev">7.5°</output>
+            <input type="range" id="inp-sunElev" min="-12" max="75" step="0.5" value="7.5" />
+          </label>
+          <label class="slider-row">
+            <span>太阳方位角 (Azimuth)</span>
+            <output id="out-sunAzimuth">218°</output>
+            <input type="range" id="inp-sunAzimuth" min="0" max="360" step="1" value="218" />
+          </label>
+          <label class="slider-row">
+            <span>体积云量 (Clouds)</span>
+            <output id="out-cloudCover">0.42</output>
+            <input type="range" id="inp-cloudCover" min="0" max="0.98" step="0.02" value="0.42" />
+          </label>
+          <label class="slider-row">
+            <span>海雾浓度 (Sea Mist)</span>
+            <output id="out-fogDensity">0.16</output>
+            <input type="range" id="inp-fogDensity" min="0" max="1.0" step="0.02" value="0.16" />
+          </label>
+          <label class="slider-row">
+            <span>次表面翡翠透光 (SSS)</span>
+            <output id="out-sss">1.25</output>
+            <input type="range" id="inp-sss" min="0" max="2.5" step="0.05" value="1.25" />
+          </label>
+          <label class="slider-row">
+            <span>白浪海沫强度 (Foam)</span>
+            <output id="out-foam">1.05</output>
+            <input type="range" id="inp-foam" min="0" max="2.2" step="0.05" value="1.05" />
+          </label>
+          <label class="slider-row">
+            <span>夜光藻荧光 (Biolum)</span>
+            <output id="out-biolum">0.00</output>
+            <input type="range" id="inp-biolum" min="0" max="2.5" step="0.05" value="0.00" />
+          </label>
+        </div>
+
+        <!-- Group 3: Post & Debug -->
+        <div class="param-group">
+          <div class="group-title">⚙️ 交互与管线开关</div>
+          <div class="toggle-grid">
+            <label class="check-item">
+              <input type="checkbox" id="chk-bloom" checked />
+              <span>HDR 泛光 (Bloom)</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-autopilot" checked />
+              <span>科考船自动巡航</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-click-spawn" />
+              <span>点击海面投浮体</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-wireframe" />
+              <span>海面网格线框</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Minimal Floating Restore Button when HUD is hidden -->
+  <button id="btn-restore-hud" class="restore-hud-btn hidden" title="恢复显示控制界面 (H)">👁️ 显示界面 (H)</button>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

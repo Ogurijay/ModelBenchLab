@@ -16,8 +16,8 @@
 ## 启动与预览
 
 - **统一门户单端口预览（推荐）**：在仓库根目录运行 `npm run dev`，访问 `http://localhost:3000/gemini4neon-bagsmart-atrium/`
-- **独立并行调试端口（3076）**：
+- **独立并行调试端口（3081）**：
   - 根目录：`npm run dev:one -- gemini4neon-bagsmart-atrium`
-  - 或本项目目录：`npm run dev`（锁定端口 `3076`，`strictPort: true`）
-- **生产构建**：`npm run build`，预览：`npm run preview`（端口 `3076`）
+  - 或本项目目录：`npm run dev`（锁定端口 `3081`，`strictPort: true`）
+- **生产构建**：`npm run build`，预览：`npm run preview`（端口 `3081`）
 - **临时产物位置**：探查脚本、预览图与中间日志均存放在 `E:\AgentScratch\antigravity\20261120-bagsmart-atrium\`，不污染仓库目录。

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暴风城王都全景 · 内外可穿行 3D 展示 — Gemini 4 Argon</title>
+</head>
+<body>
+  <div id="canvas-root"></div>
+  <div id="crosshair"></div>
+
+  <div id="ui-layer">
+    <div class="top-row">
+      <!-- Left: Radar Minimap & Live Telemetry -->
+      <div class="left-stack">
+        <div class="minimap-card">
+          <div class="minimap-header">
+            <span>🗺️ 暴风城九区雷达图</span>
+            <span id="time-readout">13:30 · 白昼</span>
+          </div>
+          <canvas id="minimap-canvas" width="180" height="180"></canvas>
+          <div class="minimap-hint">点击小地图任意位置可直接传送</div>
+        </div>
+        <div class="stats-card">
+          <div id="stats-readout"></div>
+        </div>
+      </div>
+
+      <!-- Center: Royal District & Interior Status Banner -->
+      <div class="royal-banner">
+        <div class="banner-crest">KINGDOM OF STORMWIND · 艾泽拉斯人类王都</div>
+        <div id="banner-title">英雄谷 · 暴风城正门</div>
+        <div id="banner-subtitle">远征军八英雄巨像 · 连拱石桥 · 王都双塔城门</div>
+        <div id="interior-badge"></div>
+      </div>
+
+      <!-- Right: lil-gui container -->
+      <div class="right-stack">
+        <div id="gui-container"></div>
+      </div>
+    </div>
+
+    <!-- Bottom: District Teleports, Interior Actions, Modes & Time Controls -->
+    <div class="bottom-dock">
+      <div class="control-strip" id="district-buttons"></div>
+
+      <div class="control-strip">
+        <button class="sw-btn active" data-mode="walk">🚶 第一人称漫游</button>
+        <button class="sw-btn" data-mode="fly">🦅 狮鹫自由飞行 (F)</button>
+        <button class="sw-btn" data-mode="overview">🔭 俯瞰王都全景 (V)</button>
+        <button class="sw-btn" data-mode="tour">🎬 环城航拍巡游 (T)</button>
+
+        <div class="divider"></div>
+
+        <button class="sw-btn accent-btn" id="btn-random-house">🚪 随机推门进屋 (I)</button>
+        <button class="sw-btn" id="btn-wall-rampart">🛡️ 登城墙马道 (G)</button>
+        <button class="sw-btn" id="btn-roof-xray">🏠 掀顶剖视内景 (X)</button>
+
+        <div class="divider"></div>
+
+        <button class="sw-btn" data-hour="6.5">🌅 晨曦</button>
+        <button class="sw-btn" data-hour="13.5">☀️ 正午</button>
+        <button class="sw-btn" data-hour="18.2">🌇 黄昏</button>
+        <button class="sw-btn" data-hour="21.8">🌙 星夜</button>
+        <button class="sw-btn" id="btn-auto-time">⏱️ 昼夜流转 (R)</button>
+      </div>
+
+      <div class="help-footer">
+        <kbd>WASD</kbd> 移动 · <kbd>Shift</kbd> 疾跑 · <kbd>Space</kbd> 跳跃 · 按住左键拖拽或双击锁定环视 · <kbd>1-9</kbd> 九大城区 · <kbd>I</kbd> 随机进屋上二楼 · <kbd>X</kbd> 掀屋顶看全城内景 · <kbd>H</kbd> 隐藏界面
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

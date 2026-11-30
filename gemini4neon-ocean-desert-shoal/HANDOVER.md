@@ -1,11 +1,13 @@
 # 交接记录（HANDOVER）
 
+> 2026-11-30 同步说明：独立调试与预览端口改为 `3080`，保留本机已有项目端口；本轮不改场景逻辑或渲染依赖。
+
 ## 当前状态
 
 - **状态**：已完成次世代 **WebGPU + TSL + 3-Cascade JONSWAP FFT + 实景屏幕空间折射 + 双层物理浪花重构 + 实时 GPU 256×256 2D 浅水物理波动方程（点击激波 / 划水造浪 / 热力可视化 / 3D 水花飞溅）** 升级；已完成 Node 侧全 TSL 节点图构建、80 帧 PDE 数值稳定性校验及 `vite build` 生产构建校验。
 - **登记信息**：
   - 目录：`gemini4neon-ocean-desert-shoal`
-  - 独立调试端口：`3075`（`strictPort: true`）
+  - 独立调试端口：`3080`（`strictPort: true`）
   - 统一预览入口：`http://localhost:3000/gemini4neon-ocean-desert-shoal/`
   - 渲染后端：`WebGPU` 优先（49,152 波 GPU Compute FFT），自动透明回退 `WebGL 2`（12,288 波 JS FFT）
   - 归属任务：`mission = ocean`，`variant = desert-shoal`，`task_id = code3d-ocean-001`（v1）
@@ -15,7 +17,7 @@
     - `spectralFFT.js` 3 级 JONSWAP 频谱幅值校验通过（Cascade 0/1/2 总 `Hs ≈ 1.08m`，斜率与雅可比折叠处于物理合理区间）；
     - Node 侧全部 TSL 材质与 49,152 波 WebGPU Compute 节点图实例化零报错；
     - `npm --workspace=gemini4neon-ocean-desert-shoal run build` 构建成功；
-  - **待补**：本轮 WebGPU 升级版在浏览器子代理实机截屏验收时因模型服务端返回 `503 No capacity` 中断，新版 WGSL 实机渲染画质与 FPS 待用户在 `http://localhost:3075/` 刷新查看或后续恢复浏览器验收后补记。
+  - **待补**：本轮 WebGPU 升级版在浏览器子代理实机截屏验收时因模型服务端返回 `503 No capacity` 中断，新版 WGSL 实机渲染画质与 FPS 待用户在 `http://localhost:3080/` 刷新查看或后续恢复浏览器验收后补记。
 
 ## 技术方案
 
@@ -36,5 +38,5 @@
 
 ## 下一步
 
-1. 在 `http://localhost:3075/` 完成 WebGPU 升级版实机视觉复核，按真机观感微调 FFT 波浪陡度、实景折射偏移强度、Bloom 阈值与水下焦散亮度。
+1. 在 `http://localhost:3080/` 完成 WebGPU 升级版实机视觉复核，按真机观感微调 FFT 波浪陡度、实景折射偏移强度、Bloom 阈值与水下焦散亮度。
 2. 如需纳入统一门户（`:3000`），启动或重启根目录 `npm run dev` 后即可经 `http://localhost:3000/gemini4neon-ocean-desert-shoal/` 访问。

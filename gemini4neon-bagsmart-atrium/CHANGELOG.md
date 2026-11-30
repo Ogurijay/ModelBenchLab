@@ -1,5 +1,9 @@
 # CHANGELOG — gemini4neon-bagsmart-atrium
 
+## 2026-11-30
+
+- 按用户要求同步并合并主线，将独立调试和预览端口由 `3076` 调整为 `3081`，避免与本机已有项目重叠；保留历史端口记录，门户路径不变。
+
 ## 2026-11-20
 - **初始化项目**：创建 `gemini4neon-bagsmart-atrium`（登记端口 `3076`），确立基于 Three.js 0.186.1 WebGL2 的暗调轻奢建筑中庭（Obsidian Atelier）架构。
 - **Blender 5.1.2 3D 资产与点云管线**：指挥 Codex `gpt-6.2-sol xhigh` 生成并验收 4 款 BAGSMART 真实包型 GLB（BLAST / CRUSH / REIKI / SOUND & TRINI）与中庭雕塑圆柏树，导出同源 28,000 点（包袋）及 18,000 点（树）`.points.bin` 二进制点云，包围盒误差 `< 0.017`。

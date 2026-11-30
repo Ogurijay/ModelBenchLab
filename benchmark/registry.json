@@ -1,6 +1,6 @@
 {
   "_comment": "ModelBenchLab 单一事实源。projects 登记模型实现；portalSections[].groups[] 按主题大类和项目系列组织展示，每个 mission 只归属一个系列。展示合组不改变 task_id/task_version，也不意味着可直接横向排名。新增/改名/删除项目需同步 workspaces 与 lockfile，再运行 npm run sync:check。根开发服务统一端口 3000。",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-11-30",
   "portalTitle": "ModelBenchLab",
   "ports": {
     "portal": 3000,
@@ -67,7 +67,6 @@
     "digimon": "数码宝贝大乱斗",
     "stormwind": "奇幻王都全景(内外可穿行)",
     "stadium": "世界杯露天球场",
-    "mini4wd": "迷你四驱车模拟器",
     "initiald": "头文字D 剧情漂移赛车",
     "terraria": "2D 无限世界沙盒生存",
     "fps": "Three.js 第一人称射击",
@@ -1371,37 +1370,6 @@
       }
     },
     {
-      "dir": "gpt6-mini4wd-room-racing",
-      "port": 3051,
-      "model": "GPT 6",
-      "category": "code-to-3d",
-      "mission": "mini4wd",
-      "variant": "room-racing",
-      "api": "WebGL 2",
-      "lang": "JavaScript",
-      "three": "0.186.1",
-      "vite": "8",
-      "workspace": true,
-      "title": "疾风俱乐部 - 迷你四驱车模拟器",
-      "desc": "房间里的四车道竞速，八辆经典赛车、自动与手动驾驶、六部件爆炸图改装、三种场地和赛道、自定义赛车与本地存档。",
-      "docs": {
-        "readme": true,
-        "handover": true,
-        "changelog": true
-      },
-      "aliases": [
-        "gpt6-mini4wd"
-      ],
-      "taskDoc": "benchmark/tasks/code-to-3d/mini4wd.md",
-      "task_id": "code3d-mini4wd-001",
-      "task_version": 1,
-      "docPaths": {
-        "handover": "HANDOVER.md",
-        "changelog": "CHANGELOG.md",
-        "readme": "README.md"
-      }
-    },
-    {
       "dir": "claudeopus5-manhattan-procedural",
       "port": 3044,
       "model": "Claude Opus 5",
@@ -1568,64 +1536,6 @@
         "handover": "HANDOVER.md",
         "changelog": "CHANGELOG.md"
       }
-    },
-    {
-      "dir": "claudeopus5.5-mini4wd-replica",
-      "port": 3058,
-      "model": "Claude Opus 5.5",
-      "category": "code-to-3d",
-      "mission": "mini4wd",
-      "variant": "replica",
-      "api": "WebGL 2",
-      "lang": "JavaScript",
-      "three": "0.186.1",
-      "vite": "8",
-      "workspace": true,
-      "title": "四驱兄弟 · 原型复刻赛 — Claude Opus 5.5",
-      "desc": "八台《四驱兄弟》田宫原型车按官方照片标定相机三角测量后程序化建模（AR / Super-II / Super-1 / FM-A 四种底盘），七槽改装与拆解点选，日本杯五车道换道赛道、飞台冲出判定、竞技 / 动画双模式。",
-      "docs": {
-        "readme": true,
-        "handover": true,
-        "changelog": true
-      },
-      "taskDoc": "benchmark/tasks/code-to-3d/mini4wd.md",
-      "task_id": "code3d-mini4wd-001",
-      "task_version": 1,
-      "docPaths": {
-        "handover": "HANDOVER.md",
-        "changelog": "CHANGELOG.md",
-        "readme": "README.md"
-      }
-    },
-    {
-      "dir": "gpt6astra-mini4wd-aerial-racing",
-      "port": 3059,
-      "model": "GPT 6 ASTRA",
-      "category": "code-to-3d",
-      "mission": "mini4wd",
-      "variant": "aerial-racing",
-      "api": "WebGL 2",
-      "lang": "TypeScript / JavaScript",
-      "three": "0.186.1",
-      "vite": "8",
-      "workspace": true,
-      "title": "ASTRA · 四驱实验室",
-      "desc": "经典八车参考重建、立体双环赛道、近距离随车镜头与可拆解改装",
-      "docs": {
-        "readme": true,
-        "handover": true,
-        "changelog": true
-      },
-      "taskDoc": "benchmark/tasks/code-to-3d/mini4wd.md",
-      "task_id": "code3d-mini4wd-001",
-      "task_version": 1,
-      "docPaths": {
-        "readme": "README.md",
-        "handover": "HANDOVER.md",
-        "changelog": "CHANGELOG.md"
-      },
-      "name": "ASTRA · 四驱实验室",
-      "description": "经典八车参考重建、立体双环赛道、近距离随车镜头与可拆解改装"
     },
     {
       "dir": "claudeopus5.5-life-gba",
@@ -1993,7 +1903,7 @@
     },
     {
       "dir": "gemini4-ocean-realistic",
-      "port": 3073,
+      "port": 3075,
       "model": "Gemini 4",
       "category": "code-to-3d",
       "mission": "ocean",
@@ -2020,8 +1930,120 @@
       }
     },
     {
-      "dir": "gemini4-fire-raymarch",
+      "dir": "gemini4argon-ocean-realistic",
       "port": 3074,
+      "model": "Gemini 4 Argon",
+      "category": "code-to-3d",
+      "mission": "ocean",
+      "variant": "realistic",
+      "api": "WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "苍澜 · 谱海面与灯塔科考站 — Gemini 4 Argon",
+      "desc": "GPU 三级 Cascade Stockham FFT 海面（JONSWAP 风浪 + 定向涌浪），雅可比泡沫乒乓累积与船尾 Kelvin 尾迹，瑞利/米氏天穹与动态环境反射；CPU 同步逆 FFT 驱动多点阿基米德浮力（科考船 R/V Argon、灯塔礁岛、航标与可投放浮体），支持点击投放、拖拽抛掷、实时波高示波器、五档海况与 lil-gui 面板",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/ocean.md",
+      "task_id": "code3d-ocean-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
+    },
+    {
+      "dir": "gemini4argon-stormwind-replica",
+      "port": 3076,
+      "model": "Gemini 4 Argon",
+      "category": "code-to-3d",
+      "mission": "stormwind",
+      "variant": "replica",
+      "api": "WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "暴风城王都全景 · 内外可穿行 3D 展示 — Gemini 4 Argon",
+      "desc": "全程序化还原暴风城九大标志性区域：英雄谷连拱大桥与 8 尊远征军英雄巨像、可登城步行的环城城墙马道、环城运河与 8 座石拱桥、贸易区雄狮喷泉、法师区巫师圣所、矮人区大熔炉与矿道地铁、暴风城港口与三桅战舰；54 栋民居店铺与圣光大教堂中殿、暴风要塞王座厅等 4 座地标全部真空心（门窗切洞与碰撞同源、42 栋可走楼梯上二楼）；96m 分区合批 + 58m 室内 LOD + 16 盏动态光源池，支持第一人称/狮鹫飞行/全景俯瞰/环城航拍巡游、一键掀顶剖视与雷达小地图传送",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/stormwind.md",
+      "task_id": "code3d-stormwind-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
+    },
+    {
+      "dir": "gemini4carbon-stormwind-replica",
+      "port": 3077,
+      "model": "Gemini 4 Carbon",
+      "category": "code-to-3d",
+      "mission": "stormwind",
+      "variant": "replica",
+      "api": "WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "暴风城王都全景 · 内外可穿行 3D 展示 — Gemini 4 Carbon",
+      "desc": "全程序化构建暴风城九大街区与可穿行内景：英雄谷四拱大桥与 6 尊远征军巨像、可全程登城步行的 9.5m 环城马道与 12 座角楼、十字下沉运河与 11 座石拱桥、贸易区雄狮喷泉与市集、圣光大教堂神圣中殿、暴风要塞至高王雄狮王座厅、法师区巫师圣所、矮人区大熔炉与矿道地铁、暴风城港口可登船双三桅战舰与旋转灯塔、雄狮之眠；54 栋普通民居商铺全部门窗几何切洞且碰撞同源（42 栋可走楼梯上二楼）；84m 分区合批 + 室内距离 LOD + 14 盏零重编译光源池，支持第一人称/狮鹫飞行/全景俯瞰/航拍巡游、一键掀顶剖视与确定性种子重建",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/stormwind.md",
+      "task_id": "code3d-stormwind-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
+    },
+    {
+      "dir": "gemini4carbon-ocean-realistic",
+      "port": 3078,
+      "model": "Gemini 4 Carbon",
+      "category": "code-to-3d",
+      "mission": "ocean",
+      "variant": "realistic",
+      "api": "WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "溟沧 · PELAGIC HORIZON — 写实全天候海洋模拟（Gemini 4 Carbon）",
+      "desc": "26 分量 JONSWAP 方向谱 + 双交叉涌浪 Gerstner 海面（CPU 两步不动点反演与 GPU 严格同源），融合 512×512 GPU 滑动窗口二维波动方程驱动 Kelvin 船尾迹、鼠标划水涟漪与持久平流海沫；LEADR 亚像素斜率方差抗闪烁、瑞利/米氏同源体积云天穹反射、双瓣 GGX 碎金光路、背光浪尖翡翠次表面散射、浅滩比尔吸收与双层折射焦散、水下斯涅尔窗 (48.6°) 全内反射与丁达尔光束；支持 8 点阿基米德浮力科考船 WASD 巡航、系泊波高计 30s 示波器、灯塔礁岛旋转光束、6 档气象（含狂澜 3D 分叉闪电与星夜夜光藻荧光海）及程序化海浪声景",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/ocean.md",
+      "task_id": "code3d-ocean-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
+    },
+    {
+      "dir": "gemini4-fire-raymarch",
+      "port": 3079,
       "model": "Gemini 4",
       "category": "code-to-3d",
       "mission": "fire",
@@ -2049,7 +2071,7 @@
     },
     {
       "dir": "gemini4neon-ocean-desert-shoal",
-      "port": 3075,
+      "port": 3080,
       "model": "Gemini 4 Neon",
       "category": "code-to-3d",
       "mission": "ocean",
@@ -2077,7 +2099,7 @@
     },
     {
       "dir": "gemini4neon-bagsmart-atrium",
-      "port": 3076,
+      "port": 3081,
       "model": "Gemini 4 Neon",
       "category": "code-to-3d",
       "mission": "bagsmart-atrium",
@@ -2225,13 +2247,6 @@
           "missions": [
             "initiald"
           ]
-        },
-        {
-          "id": "mini4wd",
-          "label": "迷你四驱车",
-          "missions": [
-            "mini4wd"
-          ]
         }
       ]
     },
@@ -2330,7 +2345,10 @@
     3014,
     3031,
     3048,
+    3051,
     3052,
+    3058,
+    3059,
     3073
   ],
   "deletedDirs": [
@@ -2353,6 +2371,21 @@
       "dir": "claudefable5.1-partyanimals-replica",
       "reason": "按用户要求移除 Claude Fable 5.1 的动物派对复刻项目(源码保留在提交 45bd9df),端口 3073 退役",
       "deletedAt": "2026-10-17"
+    },
+    {
+      "dir": "gpt6-mini4wd-room-racing",
+      "reason": "按用户要求迁入 WebProject/AccelBrothers：Opus 为核心，室内与立体版作为补丁；完整原目录已本地归档。",
+      "deletedAt": "2026-10-25"
+    },
+    {
+      "dir": "claudeopus5.5-mini4wd-replica",
+      "reason": "按用户要求迁入 WebProject/AccelBrothers：Opus 为核心，室内与立体版作为补丁；完整原目录已本地归档。",
+      "deletedAt": "2026-10-25"
+    },
+    {
+      "dir": "gpt6astra-mini4wd-aerial-racing",
+      "reason": "按用户要求迁入 WebProject/AccelBrothers：Opus 为核心，室内与立体版作为补丁；完整原目录已本地归档。",
+      "deletedAt": "2026-10-25"
     }
   ]
 }

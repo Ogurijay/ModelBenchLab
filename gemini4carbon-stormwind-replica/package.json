@@ -1,0 +1,15 @@
+{
+  "name": "gemini4carbon-stormwind-replica",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "魔兽世界 · 暴风城 3D 王都全景与内外可穿行展示（Gemini 4 Carbon）",
+  "scripts": {
+    "dev": "vite --port 3077 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 3077 --strictPort"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  }
+}

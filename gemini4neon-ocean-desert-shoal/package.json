@@ -5,9 +5,9 @@
   "type": "module",
   "description": "3D 真实海面与沙漠浅滩连接模拟 — 基于 Three.js WebGL2 的多尺度海浪、翡翠浅滩、动态湿沙冲刷带与风成沙丘景观",
   "scripts": {
-    "dev": "vite --port 3075 --strictPort",
+    "dev": "vite --port 3080 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --port 3075 --strictPort"
+    "preview": "vite preview --port 3080 --strictPort"
   },
   "dependencies": {
     "three": "0.186.1"

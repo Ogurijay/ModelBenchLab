@@ -6,10 +6,10 @@
 
 - **统一门户预览（推荐）**：在仓库根目录运行 `npm run dev`，访问：
   `http://localhost:3000/gemini4neon-ocean-desert-shoal/`
-- **独立并行调试（锁定端口 3075）**：
+- **独立并行调试（锁定端口 3080）**：
   - 根目录：`npm run dev:one -- gemini4neon-ocean-desert-shoal`
-  - 或在项目目录：`npm run dev`（锁定 `vite --port 3075 --strictPort`，访问 `http://localhost:3075/`）
-- **生产构建与预览**：在项目目录执行 `npm run build` / `npm run preview`（端口 `3075`）。
+  - 或在项目目录：`npm run dev`（锁定 `vite --port 3080 --strictPort`，访问 `http://localhost:3080/`）
+- **生产构建与预览**：在项目目录执行 `npm run build` / `npm run preview`（端口 `3080`）。
 - **构建与临时产物位置**：生产构建输出至本项目 `dist/`；截图、评测与调试临时产物放在仓库根 `tmp/` 或外部指定暂存目录，不混入源码目录。
 
 ## 核心技术亮点（WebGPU / TSL 升级版）

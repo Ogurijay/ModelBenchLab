@@ -1,5 +1,7 @@
 # 交接文档 — gemini4-fire-raymarch (炽渊 · 三维体积光线步进实体火焰模拟)
 
+> 2026-11-30 同步说明：独立调试与预览端口改为 `3079`，保留本机已有项目端口；本轮不改场景逻辑或渲染依赖。
+
 ## 当前状态
 
 - **状态**：已完成开发、单测、生产构建与浏览器实测验证，已登记至 `benchmark/registry.json` 并接入统一门户。
@@ -7,7 +9,7 @@
 - **技术栈**：Three.js `0.186.1`、WebGL2 GLSL3、Vite 8、原生 JavaScript ESM；**除 `three` 外零运行时依赖，零外部二进制资产**。
 - **访问与端口**：
   - 统一门户预览：仓库根目录运行 `npm run dev`，访问 `http://localhost:3000/gemini4-fire-raymarch/`
-  - 独立并行调试：仓库根目录运行 `npm run dev:one -- gemini4-fire-raymarch`，登记端口 `3074`（`strictPort`）。
+  - 独立并行调试：仓库根目录运行 `npm run dev:one -- gemini4-fire-raymarch`，登记端口 `3079`（`strictPort`）。
 
 ## 模块架构
 

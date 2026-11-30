@@ -1,0 +1,293 @@
+:root {
+  --bg-glass: rgba(5, 16, 30, 0.74);
+  --bg-glass-strong: rgba(4, 13, 25, 0.88);
+  --border-cyan: rgba(56, 189, 248, 0.26);
+  --accent-cyan: #38bdf8;
+  --accent-teal: #2dd4bf;
+  --accent-amber: #f59e0b;
+  --text-main: #f1f5f9;
+  --text-dim: #94a3b8;
+  --font-sans: "Bahnschrift", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02101f;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+#canvas-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#canvas-root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 顶部遥测栏 */
+.hud-top {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-cyan);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  padding: 4px 8px;
+  background: linear-gradient(135deg, #ea580c, #d97706);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.brand-titles h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f8fafc;
+}
+
+.brand-titles p {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.telemetry-strip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.metric-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.metric-label {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.metric-cell strong {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--accent-cyan);
+  margin-top: 1px;
+}
+
+/* 左下角实时波高示波器 */
+.wave-gauge-card {
+  position: fixed;
+  left: 16px;
+  bottom: 74px;
+  width: 280px;
+  padding: 10px 12px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-cyan);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.gauge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.gauge-title {
+  font-size: 11px;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+}
+
+.gauge-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-teal);
+}
+
+#wave-scope {
+  width: 100%;
+  height: 64px;
+  display: block;
+  background: rgba(2, 12, 24, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 6px;
+}
+
+.gauge-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+/* 底部控制坞 */
+.hud-bottom {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-cyan);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+.preset-group, .camera-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(148, 163, 184, 0.25);
+  margin: 0 4px;
+}
+
+.preset-btn, .cam-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 29, 48, 0.72);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.preset-btn:hover, .cam-btn:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(24, 52, 82, 0.85);
+}
+
+.preset-btn.active {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  border-color: #38bdf8;
+  color: #fff;
+  font-weight: 600;
+}
+
+.cam-btn.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: var(--accent-amber);
+  color: #fde68a;
+  font-weight: 600;
+}
+
+/* 提示气泡 */
+.ocean-toast {
+  position: fixed;
+  left: 50%;
+  top: 78px;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 8px 16px;
+  background: rgba(4, 15, 28, 0.9);
+  border: 1px solid var(--accent-cyan);
+  color: #f8fafc;
+  font-size: 12.5px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 50;
+}
+
+.ocean-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 纯净观海模式 */
+body.clean-ui [data-ui],
+body.clean-ui .lil-gui {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 移动端与窄屏适配 */
+@media (max-width: 960px) {
+  .hud-top {
+    right: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .telemetry-strip {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wave-gauge-card {
+    display: none;
+  }
+  .dock-row {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

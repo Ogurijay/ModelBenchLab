@@ -1,7 +1,7 @@
 <!-- modelbenchlab-access -->
 统一预览（仓库根目录）：复用已有 3000 服务；未启动时执行 `npm run dev`，访问 http://localhost:3000/gemini4-fire-raymarch/ 。
-并行开发（仓库根目录）：`npm run dev:one -- gemini4-fire-raymarch`，访问 http://localhost:3074/ 。项目 root 和依赖缓存独立，登记端口占用时先核对进程归属，不自动换号或结束其他会话的服务。
-本项目的 `npm run preview` 在构建后使用同一登记端口 3074；先停止自己启动的独立开发服务再切换，端口占用时不会自动换号。
+并行开发（仓库根目录）：`npm run dev:one -- gemini4-fire-raymarch`，访问 http://localhost:3079/ 。项目 root 和依赖缓存独立，登记端口占用时先核对进程归属，不自动换号或结束其他会话的服务。
+本项目的 `npm run preview` 在构建后使用同一登记端口 3079；先停止自己启动的独立开发服务再切换，端口占用时不会自动换号。
 需要安装依赖时，在仓库根目录统一串行执行；不要在多个子项目中同时安装。截图、测试报告及生成中间产物写入 `tmp/`，构建产物使用 `dist/` 或 `build/`；保留正常热更新。
 完整约定见 [公共规则 §4.1](../RULES.md#41-并行开发与刷新隔离)。下文子目录启动说明仅用于独立调试。
 <!-- /modelbenchlab-access -->
@@ -11,7 +11,7 @@
 ModelBenchLab 实体火焰任务（`code3d-fire-001` v1，mission `fire`，variant `raymarch`）的 Gemini 4 实现（参考规范 `benchmark/tasks/code-to-3d/fire.md`）。基于 Three.js r186 与 WebGL2 GLSL3 构建全屏双阶段 HDR 体积光线步进（Ray Marching）火焰与烟羽同场积分管线，**100% 程序化几何、材质与纹理生成，零外部资产，除 `three` 外零运行时依赖**。
 
 - **统一门户访问**：仓库根目录运行 `npm run dev`，访问 **http://localhost:3000/gemini4-fire-raymarch/**
-- **独立并行调试**：仓库根目录运行 `npm run dev:one -- gemini4-fire-raymarch`（或子目录 `vite --port 3074 --strictPort`），访问 `http://localhost:3074/`
+- **独立并行调试**：仓库根目录运行 `npm run dev:one -- gemini4-fire-raymarch`（或子目录 `vite --port 3079 --strictPort`），访问 `http://localhost:3079/`
 
 ## 核心技术与特性
 
