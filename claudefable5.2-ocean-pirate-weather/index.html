@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怒海行舟 · CORSAIR TIDE — Claude Fable 5.2</title>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="loading"><div class="ld-title">怒海行舟</div><div class="ld-sub">正在生成海面、船体与天空…</div></div>
+
+<header id="hud" class="glass">
+  <div class="brand">
+    <div class="brand-cn">怒海行舟</div>
+    <div class="brand-en">CORSAIR TIDE · Three.js 写实海面</div>
+  </div>
+  <div class="hud-row">
+    <svg id="compass" viewBox="-50 -50 100 100" aria-label="罗盘">
+      <circle r="44" class="cp-ring"/>
+      <g class="cp-ticks"></g>
+      <text y="-30" class="cp-n">N</text>
+      <g id="cp-ship"><path d="M0,-22 L7,10 L0,5 L-7,10 Z"/></g>
+      <g id="cp-wind"><path d="M0,-12 L4.5,-24 L1.3,-24 L1.3,-42 L-1.3,-42 L-1.3,-24 L-4.5,-24 Z"/></g>
+    </svg>
+    <dl class="stats">
+      <div><dt>天气</dt><dd id="s-weather">晴空</dd></div>
+      <div><dt>风力</dt><dd id="s-wind">—</dd></div>
+      <div><dt>海况</dt><dd id="s-sea">—</dd></div>
+      <div><dt>航速</dt><dd id="s-speed">—</dd></div>
+      <div><dt>横倾</dt><dd id="s-heel">—</dd></div>
+      <div><dt>时刻</dt><dd id="s-time">—</dd></div>
+    </dl>
+  </div>
+  <div class="fps"><span id="s-fps">—</span> FPS</div>
+</header>
+
+<aside id="panel" class="glass">
+  <div class="panel-head">
+    <h2>天气控制台</h2>
+    <button id="btn-collapse" class="ghost" title="收起面板">—</button>
+  </div>
+  <div class="panel-body">
+    <div id="presets" class="presets"></div>
+    <label class="switch-row"><span>自动演变<small>天气按马尔可夫链自行变化</small></span><input type="checkbox" id="t-auto" aria-label="天气自动演变"><i></i></label>
+
+    <h3>大气</h3>
+    <div class="sliders" id="sl-atmo"></div>
+    <h3>风与海</h3>
+    <div class="sliders" id="sl-sea"></div>
+    <h3>节奏</h3>
+    <div class="sliders" id="sl-pace"></div>
+
+    <h3>场景</h3>
+    <label class="switch-row"><span>扬帆航行<small>关闭则收帆漂泊</small></span><input type="checkbox" id="t-sail" aria-label="扬帆航行" checked><i></i></label>
+    <label class="switch-row"><span>环境声<small>风 · 浪 · 雨 · 雷（程序合成）</small></span><input type="checkbox" id="t-sound" aria-label="环境声"><i></i></label>
+    <div class="seg-row"><span>画质</span>
+      <div class="seg" id="quality"><button data-q="low">低</button><button data-q="medium">中</button><button data-q="high" class="on">高</button></div>
+    </div>
+  </div>
+</aside>
+
+<nav id="bar" class="glass">
+  <div class="seg" id="cams">
+    <button data-cam="orbit" class="on">环绕<kbd>1</kbd></button>
+    <button data-cam="deck">甲板<kbd>2</kbd></button>
+    <button data-cam="mast">桅顶<kbd>3</kbd></button>
+    <button data-cam="skim">掠海<kbd>4</kbd></button>
+  </div>
+  <span class="sep"></span>
+  <button id="btn-drop">投放漂浮物<kbd>空格</kbd></button>
+  <button id="btn-fire">舷炮齐射<kbd>F</kbd></button>
+  <button id="btn-bolt">召唤闪电<kbd>L</kbd></button>
+  <button id="btn-cine">巡游<kbd>C</kbd></button>
+</nav>
+<div id="hint">拖拽旋转 · 滚轮缩放 · 双击海面投放漂浮物 · H 隐藏界面</div>
+<div id="toast"></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

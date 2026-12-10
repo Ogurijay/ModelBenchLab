@@ -1,0 +1,15 @@
+{
+  "name": "claudefable5.2-ocean-pirate-weather",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "怒海行舟 · CORSAIR TIDE — Three.js 写实海面 + 海盗船 + 漂浮物 + 动态天气控制（Claude Fable 5.2）",
+  "scripts": {
+    "dev": "vite --port 3082 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 3082 --strictPort"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "_comment": "ModelBenchLab 单一事实源。projects 登记模型实现；portalSections[].groups[] 按主题大类和项目系列组织展示，每个 mission 只归属一个系列。展示合组不改变 task_id/task_version，也不意味着可直接横向排名。新增/改名/删除项目需同步 workspaces 与 lockfile，再运行 npm run sync:check。根开发服务统一端口 3000。",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-05",
   "portalTitle": "ModelBenchLab",
   "ports": {
     "portal": 3000,
@@ -76,7 +76,8 @@
     "partyanimals-local": "动物派对本地全玩法复刻",
     "stormwind-modern": "魔兽世界 · 现代暴风城",
     "world-miniature": "七大洲微缩地标公园",
-    "bagsmart-atrium": "BAGSMART 3D 旗舰展厅独立站"
+    "bagsmart-atrium": "BAGSMART 3D 旗舰展厅独立站",
+    "riftfall-arts": "Riftfall · 阴阳五行技能特效"
   },
   "projects": [
     {
@@ -2124,6 +2125,34 @@
         "handover": "HANDOVER.md",
         "changelog": "CHANGELOG.md"
       }
+    },
+    {
+      "dir": "claudefable5.2-ocean-pirate-weather",
+      "port": 3082,
+      "model": "Claude Fable 5.2",
+      "category": "code-to-3d",
+      "mission": "ocean",
+      "variant": "pirate-weather",
+      "api": "WebGL 2",
+      "lang": "JavaScript",
+      "three": "0.186.1",
+      "vite": "8",
+      "workspace": true,
+      "title": "怒海行舟 · CORSAIR TIDE — 写实海面 + 海盗船 + 动态天气（Claude Fable 5.2）",
+      "desc": "四级稀疏谱级联海面（GPU 烘焙，CPU 同源采样驱动浮力）、单次散射大气 LUT 与体积云、程序化三桅海盗船（随风鼓帆、缩帆、转桁）、34 件多点浮力漂浮物、八档天气预设加自动演变的动态天气控制台；物体平面反射、水下折射吸收、雅可比与尾流泡沫、雨幕涟漪、分叉闪电、程序合成声景。",
+      "docs": {
+        "readme": true,
+        "handover": true,
+        "changelog": true
+      },
+      "taskDoc": "benchmark/tasks/code-to-3d/ocean.md",
+      "task_id": "code3d-ocean-001",
+      "task_version": 1,
+      "docPaths": {
+        "readme": "README.md",
+        "handover": "HANDOVER.md",
+        "changelog": "CHANGELOG.md"
+      }
     }
   ],
   "portalSections": [
@@ -2304,6 +2333,13 @@
           "missions": [
             "portal"
           ]
+        },
+        {
+          "id": "riftfall-arts",
+          "label": "五行武学与技能特效",
+          "missions": [
+            "riftfall-arts"
+          ]
         }
       ]
     },
@@ -2349,7 +2385,8 @@
     3052,
     3058,
     3059,
-    3073
+    3073,
+    3083
   ],
   "deletedDirs": [
     {
@@ -2386,6 +2423,16 @@
       "dir": "gpt6astra-mini4wd-aerial-racing",
       "reason": "按用户要求迁入 WebProject/AccelBrothers：Opus 为核心，室内与立体版作为补丁；完整原目录已本地归档。",
       "deletedAt": "2026-10-25"
+    },
+    {
+      "dir": "gpt6-riftfall-elemental-arts",
+      "reason": "按用户要求移除 GPT-6 版《五行武谱》，端口 3083 退役。",
+      "deletedAt": "2026-12-06"
+    },
+    {
+      "dir": "claudeopus5.5-riftfall-wuxing-vfx",
+      "reason": "按用户要求迁到 WebProject/SandboxEngine 仓库分支 wuxing-vfx 的 labs/wuxing-vfx/，作为 SandboxEngine 技能特效原型继续推进；端口 3084 随项目带走。",
+      "deletedAt": "2026-12-06"
     }
   ]
 }

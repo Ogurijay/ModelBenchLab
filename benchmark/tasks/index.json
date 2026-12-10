@@ -189,6 +189,13 @@
       "version": 1,
       "doc": "benchmark/tasks/code-to-3d/bagsmart-atrium.md",
       "unit": "benchmark/tasks/public/code3d-bagsmart-atrium-001.v1.json"
+    },
+    "riftfall-arts": {
+      "category": "code-to-3d",
+      "task_id": "code3d-riftfall-arts-001",
+      "version": 1,
+      "doc": "benchmark/tasks/code-to-3d/riftfall-arts.md",
+      "unit": "benchmark/tasks/public/code3d-riftfall-arts-001.v1.json"
     }
   }
 }

@@ -1,0 +1,56 @@
+{
+  "task_id": "code3d-riftfall-arts-001",
+  "category": "code-to-3d",
+  "mission": "riftfall-arts",
+  "axes": [
+    "adherence",
+    "fidelity",
+    "consistency",
+    "controllability",
+    "efficiency"
+  ],
+  "difficulty": "L4",
+  "input": {
+    "prompt": "基于 https://www.iesdouyin.com/share/video/7673116361932967218/ 的特效库，让 Gemini 走 Neon extrahigh 完整分析视频内容，重点是如何实现技能特效。基于 Three.js 实现，结合 Riftfall（E:\\XHub\\Riftfall）的背景设计出阴阳五行的所有技能特效。",
+    "assets": []
+  },
+  "fixed_params": {},
+  "samples": 3,
+  "rubric": [
+    {
+      "key": "A",
+      "weight": 0.2
+    },
+    {
+      "key": "B",
+      "weight": 0.25
+    },
+    {
+      "key": "C",
+      "weight": 0.15
+    },
+    {
+      "key": "D",
+      "weight": 0.15
+    },
+    {
+      "key": "E",
+      "weight": 0.1
+    },
+    {
+      "key": "F",
+      "weight": 0.1
+    },
+    {
+      "key": "G",
+      "weight": 0.05
+    }
+  ],
+  "version": 1,
+  "status": "draft",
+  "pending": [
+    "固定本地参考文档快照与评判脚本，收集独立多轮运行样本。"
+  ],
+  "source_doc": "benchmark/tasks/code-to-3d/riftfall-arts.md",
+  "rubric_profile": "shared/rubrics/code-to-3d.md"
+}
